@@ -31,9 +31,9 @@ h1, h2, h3 {
 """, unsafe_allow_html=True)
 
 # Load data and models
-data = pd.read_csv("Dataset/model_ready_stock_data.csv")
-rf_model = joblib.load("models/best_random_forest.pkl")
-gb_model = joblib.load("models/best_gradient_boosting.pkl")
+data = pd.read_csv("model_ready_stock_data.csv")
+rf_model = joblib.load("best_random_forest.pkl")
+gb_model = joblib.load("best_gradient_boosting.pkl")
 
 features = [
     "Open", "High", "Low", "Close", "Volume",
@@ -117,7 +117,7 @@ st.caption(
 st.divider()
 st.header("📊 Machine Learning Model Performance")
 
-performance = pd.read_csv("Dataset/model_performance.csv")
+performance = pd.read_csv("model_performance.csv")
 
 st.subheader("Model Performance Table")
 st.dataframe(performance, use_container_width=True, hide_index=True)
@@ -144,7 +144,7 @@ st.write("""
 st.divider()
 st.header("🔍 Feature Importance Analysis")
 
-importance = pd.read_csv("Dataset/feature_importance.csv")
+importance = pd.read_csv("feature_importance.csv")
 
 importance = importance.sort_values(
     by="Importance",
@@ -175,7 +175,7 @@ st.info(
 st.divider()
 st.header("📈 Actual vs Predicted Stock Prices")
 
-predictions = pd.read_csv("Dataset/predictions.csv")
+predictions = pd.read_csv("predictions.csv")
 
 st.subheader("Prediction Comparison")
 
